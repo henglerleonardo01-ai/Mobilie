@@ -1,0 +1,65 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const btnIniciar = document.getElementById('btn-iniciar');
+    const telaInicio = document.getElementById('tela-inicio');
+    const etapaComodo = document.getElementById('etapa-comodo');
+    const etapaContato = document.getElementById('etapa-contato');
+    const resumoOrcamento = document.getElementById('resumo-orcamento');
+    const btnComodos = document.querySelectorAll('.btn-comodo');
+    const resumoComodo = document.getElementById('resumo-comodo');
+    const resumoValor = document.getElementById('resumo-valor');
+    const formContato = document.getElementById('form-contato');
+
+    // Mapeamento de valores por cômodo (isso é um exemplo, adapte os valores!)
+    const valoresComodos = {
+        cozinha: 15000,
+        quarto: 8000,
+        banheiro: 5000,
+        sala: 10000
+    };
+
+    // 1. Botão "Começar" - Mostra a etapa de cômodos
+    btnIniciar.addEventListener('click', () => {
+        telaInicio.classList.add('oculto');
+        etapaComodo.classList.remove('oculto');
+    });
+
+    // 2. Botão de Cômodo - Mostra o formulário de contato e o resumo
+    btnComodos.forEach(button => {
+        button.addEventListener('click', (event) => {
+            const comodoEscolhido = event.target.dataset.comodo;
+            const valor = valoresComodos[comodoEscolhido];
+            
+            // Atualiza o resumo
+            resumoComodo.textContent = comodoEscolhido.charAt(0).toUpperCase() + comodoEscolhido.slice(1);
+            resumoValor.textContent = valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+            
+            // Esconde a etapa de cômodo e mostra o contato
+            etapaComodo.classList.add('oculto');
+            etapaContato.classList.remove('oculto');
+            resumoOrcamento.classList.remove('oculto'); // Mostra o resumo
+        });
+    });
+
+    // 3. Formulário de Contato - Envia os dados (aqui seria a integração com o back-end)
+    formContato.addEventListener('submit', (event) => {
+        event.preventDefault(); // Impede o envio padrão do formulário
+        
+        const nome = document.getElementById('nome').value;
+        const email = document.getElementById('email').value;
+        const telefone = document.getElementById('telefone').value;
+        
+        // Aqui você faria o envio dos dados para o seu servidor (back-end)
+        // Por exemplo, usando a função `fetch()` para uma API
+        console.log('Dados do formulário:', {
+            nome,
+            email,
+            telefone,
+            comodo: resumoComodo.textContent,
+            valor: resumoValor.textContent
+        });
+
+        alert('Orçamento enviado com sucesso! Entraremos em contato.');
+        
+        // Opcional: Redirecionar ou limpar o formulário
+    });
+});
